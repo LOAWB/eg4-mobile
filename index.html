@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>EG4 12K BTU Hybrid Solar Mini-Split</title>
+  <title>Hybrid Solar Mini-Split AC/DC</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -142,7 +142,7 @@
     }
     .scroll-hero__overlay-top {
       position: absolute;
-      top: 3vh;
+      top: 6vh;
       left: 50%;
       transform: translateX(-50%);
       text-align: center;
@@ -185,7 +185,7 @@
     }
     .scroll-hero__cta {
       display: inline-block;
-      margin-top: 1.25rem;
+      margin-top: 1rem;
       padding: 0.9rem 1.75rem;
       background: linear-gradient(135deg, #e94560, #d63d56);
       color: #fff;
@@ -198,40 +198,115 @@
       transition: transform 0.2s ease;
     }
     .scroll-hero__cta:hover { transform: translateY(-2px); }
-    .scroll-hero__trust {
-      margin-top: 1rem;
-      font-size: 0.7rem;
-      color: #000;
-      letter-spacing: 0.02em;
-      text-shadow: none;
-    }
-    .scroll-hero__scroll-indicator {
+
+    /* URGENCY BANNER */
+    .urgency-banner {
       position: absolute;
-      bottom: 3vh;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(90deg, #e94560, #d63d56);
+      color: #fff;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 20;
+    }
+
+    /* BOTTOM OVERLAY - Trust, Financing, CTA, Scroll */
+    .scroll-hero__overlay-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 60%, transparent 100%);
+      padding: 4rem 1.5rem 2rem;
+      text-align: center;
       pointer-events: none;
       z-index: 10;
     }
+    .scroll-hero__bottom-content {
+      pointer-events: auto;
+      margin-bottom: 1.5rem;
+    }
+    .scroll-hero__trust {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .scroll-hero__financing {
+      font-size: 0.8rem;
+      color: #00d9ff;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .scroll-hero__scroll-indicator {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+    .scroll-hero__scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .scroll-hero__scroll-arrow {
+      font-size: 1.5rem;
+      color: #e94560;
+      animation: bounce 1.5s ease-in-out infinite;
+    }
     .scroll-hero__scroll-text {
-      font-size: 0.55rem;
-      color: rgba(255,255,255,0.4);
-      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      font-weight: 500;
     }
     .scroll-hero__scroll-line {
-      width: 1px;
-      height: 30px;
+      width: 2px;
+      height: 40px;
       background: linear-gradient(180deg, #e94560, transparent);
       animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
     }
     @keyframes pulse {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 1; }
+    }
+
+    /* SCROLL NUDGE - appears after delay if user hasn't scrolled */
+    .scroll-nudge {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(233,69,96,0.95);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 4px 20px rgba(233,69,96,0.4);
+    }
+    .scroll-nudge.show {
+      opacity: 1;
+      animation: nudgePulse 2s ease-in-out infinite;
+    }
+    @keyframes nudgePulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
     }
 
     /* STATS */
@@ -330,6 +405,71 @@
     }
     .problem-solution__col--problem .problem-solution__icon { color: #ff6b6b; }
     .problem-solution__col--solution .problem-solution__icon { color: #00d9ff; }
+
+    /* SOLAR PANEL SCROLL SECTION - Same as hero */
+    .solar-section {
+      height: 300vh;
+      position: relative;
+    }
+    .solar-section__sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .solar-section__canvas {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .solar-section__overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.8) 60%, transparent 100%);
+      padding: 4rem 1.5rem 2rem;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .solar-section__content {
+      pointer-events: auto;
+    }
+    .solar-section__eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: #e94560;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .solar-section__title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+    .solar-section__text {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 1rem;
+    }
+    .solar-section__link {
+      display: inline-block;
+      color: #00d9ff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .solar-section__link:hover {
+      opacity: 0.8;
+    }
 
     /* FEATURES */
     .features {
@@ -522,6 +662,85 @@
       white-space: nowrap;
     }
 
+    /* AFFORDABILITY SECTION */
+    .affordability {
+      padding: 4rem 1.5rem;
+      background: linear-gradient(180deg, #0a0a0f 0%, #000 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .affordability__container {
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .affordability__myth {
+      font-size: clamp(1.25rem, 3.5vw, 1.75rem);
+      color: rgba(255,255,255,0.4);
+      text-decoration: line-through;
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    .affordability__reality {
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .affordability__highlight {
+      color: #00d9ff;
+    }
+    .affordability__price {
+      display: inline-block;
+      background: rgba(0,217,255,0.1);
+      border: 2px solid rgba(0,217,255,0.3);
+      border-radius: 12px;
+      padding: 1.25rem 2rem;
+      margin: 1.5rem 0;
+    }
+    .affordability__price-amount {
+      font-size: clamp(2.5rem, 6vw, 3.5rem);
+      font-weight: 800;
+      color: #00d9ff;
+      line-height: 1;
+    }
+    .affordability__price-period {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.25rem;
+    }
+    .affordability__subtext {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .affordability__cta {
+      display: inline-block;
+      background: linear-gradient(135deg, #00d9ff, #0099cc);
+      color: #000;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .affordability__cta:hover { transform: translateY(-2px); }
+
+    /* QUOTE URGENCY BANNER */
+    .quote-urgency-banner {
+      background: linear-gradient(90deg, #e94560, #d63d56);
+      color: #fff;
+      text-align: center;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+
     /* QUOTE FORM SECTION */
     .quote-section {
       padding: 4rem 1.5rem;
@@ -664,6 +883,12 @@
     .lead-form__phone-alt a {
       color: #e94560;
       text-decoration: none;
+    }
+    .lead-form__financing {
+      font-size: 0.9rem;
+      color: #00d9ff;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
     }
 
     /* THANK YOU STATE */
@@ -843,6 +1068,25 @@
       color: rgba(255,255,255,0.35);
       font-style: italic;
     }
+    .final-cta__financing {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+      color: #00d9ff;
+      font-weight: 500;
+    }
+
+    /* POWERED BY */
+    .powered-by {
+      padding: 2rem 1.5rem;
+      background: #000;
+      text-align: center;
+    }
+    .powered-by__logo {
+      max-width: 95%;
+      width: 520px;
+      height: auto;
+      opacity: 0.9;
+    }
 
     /* FOOTER */
     .footer {
@@ -922,7 +1166,7 @@
 
   <!-- STICKY HEADER -->
   <header class="sticky-header" id="stickyHeader">
-    <a href="#" class="sticky-header__logo">EG<span>4</span></a>
+    <a href="#" class="sticky-header__logo">☀️</a>
     <div class="sticky-header__right">
       <a href="tel:+14805550123" class="sticky-header__phone">
         <span>📞</span>
@@ -940,25 +1184,42 @@
     </div>
   </div>
 
+  <!-- SCROLL NUDGE -->
+  <div class="scroll-nudge" id="scrollNudge">
+    ↓ Scroll down to explore the product
+  </div>
+
   <!-- SCROLL HERO -->
   <section class="scroll-hero" id="scrollHero">
     <div class="scroll-hero__sticky">
       <canvas id="canvas" class="scroll-hero__canvas"></canvas>
 
-      <div class="scroll-hero__overlay-top">
-        <div class="scroll-hero__badge">⚡ Solar-Powered Cooling</div>
-        <h1 class="scroll-hero__title">
-          12K BTU Hybrid<br>
-          <span class="scroll-hero__title-gradient">Solar Mini-Split</span>
-        </h1>
-        <p class="scroll-hero__subtitle">Cut cooling costs 80%. No inverter required.</p>
-        <a href="#quote" class="scroll-hero__cta">Get Free Quote →</a>
-        <p class="scroll-hero__trust">✓ 10-Year Warranty &nbsp;•&nbsp; ✓ ENERGY STAR® &nbsp;•&nbsp; ✓ Free Shipping</p>
+      <!-- Urgency Banner at Top -->
+      <div class="urgency-banner">
+        🔥 Get on the schedule before summer hits!
       </div>
 
-      <div class="scroll-hero__scroll-indicator">
-        <span class="scroll-hero__scroll-text">Scroll to explore</span>
-        <div class="scroll-hero__scroll-line"></div>
+      <div class="scroll-hero__overlay-top">
+        <h1 class="scroll-hero__title">
+          Hybrid<br>
+          <span class="scroll-hero__title-gradient">Solar Mini-Split</span>
+        </h1>
+        <p class="scroll-hero__subtitle">Heat & cool your home with solar hybrid technology</p>
+      </div>
+
+      <div class="scroll-hero__overlay-bottom">
+        <div class="scroll-hero__bottom-content">
+          <p class="scroll-hero__trust">✓ 5-Year Warranty &nbsp;•&nbsp; ✓ ENERGY STAR® &nbsp;•&nbsp; ✓ Professional Installation</p>
+          <p class="scroll-hero__financing">💳 We offer financing • Payments as low as $50/month</p>
+          <a href="#quote" class="scroll-hero__cta">Get Free Quote →</a>
+        </div>
+        <div class="scroll-hero__scroll-indicator">
+          <div class="scroll-hero__scroll-hint">
+            <span class="scroll-hero__scroll-arrow">↓</span>
+            <span class="scroll-hero__scroll-text">Scroll to see the magic</span>
+          </div>
+          <div class="scroll-hero__scroll-line"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -967,24 +1228,24 @@
   <section class="stats">
     <div class="stats__grid">
       <div>
-        <div class="stats__number" data-target="12000">0</div>
-        <div class="stats__label">BTU</div>
-        <div class="stats__sub">Cooling Power</div>
+        <div class="stats__number" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">1,350</div>
+        <div class="stats__label">Sq Ft</div>
+        <div class="stats__sub">Heat or Cool</div>
       </div>
       <div>
-        <div class="stats__number" data-target="22">0</div>
-        <div class="stats__label">SEER</div>
+        <div class="stats__number" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">21-22</div>
+        <div class="stats__label">SEER2</div>
         <div class="stats__sub">Efficiency Rating</div>
       </div>
       <div>
-        <div class="stats__number" data-target="48" data-suffix="V">0</div>
-        <div class="stats__label">DC</div>
-        <div class="stats__sub">Solar Direct Input</div>
+        <div class="stats__number" style="font-size: clamp(1.5rem, 4vw, 2.5rem);">Direct</div>
+        <div class="stats__label">Solar</div>
+        <div class="stats__sub">No Inverter Needed</div>
       </div>
       <div>
-        <div class="stats__number" data-target="80" data-suffix="%">0</div>
-        <div class="stats__label">Savings</div>
-        <div class="stats__sub">vs Traditional AC</div>
+        <div class="stats__number" data-target="5">0</div>
+        <div class="stats__label">Year</div>
+        <div class="stats__sub">Warranty</div>
       </div>
     </div>
   </section>
@@ -997,7 +1258,7 @@
         <ul class="problem-solution__list">
           <li class="problem-solution__item">
             <span class="problem-solution__icon">❌</span>
-            <span>Traditional AC drains your wallet</span>
+            <span>Traditional HVAC drains your wallet</span>
           </li>
           <li class="problem-solution__item">
             <span class="problem-solution__icon">❌</span>
@@ -1014,7 +1275,7 @@
         </ul>
       </div>
       <div class="problem-solution__col problem-solution__col--solution">
-        <h3 class="problem-solution__title">The EG4 Solution</h3>
+        <h3 class="problem-solution__title">The Solution</h3>
         <ul class="problem-solution__list">
           <li class="problem-solution__item">
             <span class="problem-solution__icon">✓</span>
@@ -1030,9 +1291,24 @@
           </li>
           <li class="problem-solution__item">
             <span class="problem-solution__icon">✓</span>
-            <span>DIY-friendly installation</span>
+            <span>Professional installation included</span>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLAR PANEL SCROLL SECTION -->
+  <section class="solar-section" id="solarSection">
+    <div class="solar-section__sticky">
+      <canvas id="solarCanvas" class="solar-section__canvas"></canvas>
+      <div class="solar-section__overlay">
+        <div class="solar-section__content">
+          <div class="solar-section__eyebrow">Complete System</div>
+          <h2 class="solar-section__title">Powered by Solar Panels</h2>
+          <p class="solar-section__text">Connects directly to solar. No separate inverter needed.</p>
+          <a href="#quote" class="solar-section__link">Get Your Custom Quote →</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1041,7 +1317,7 @@
   <section class="features">
     <div class="features__container">
       <div class="features__header">
-        <div class="features__eyebrow">Why EG4</div>
+        <div class="features__eyebrow">Why Hybrid Solar</div>
         <h2 class="features__title">Built for Off-Grid Excellence</h2>
       </div>
       <div class="features__grid">
@@ -1057,8 +1333,8 @@
         </div>
         <div class="features__card">
           <div class="features__icon">🧠</div>
-          <h3 class="features__card-title">Smart MPPT</h3>
-          <p class="features__card-text">Built-in power point tracking optimizes harvest.</p>
+          <h3 class="features__card-title">Maximum Power</h3>
+          <p class="features__card-text">Automatically gets the most from every ray of sun.</p>
         </div>
         <div class="features__card">
           <div class="features__icon">📱</div>
@@ -1093,7 +1369,7 @@
           <div class="how-it-works__number">3</div>
           <div class="how-it-works__icon">✅</div>
           <h3 class="how-it-works__step-title">Get Installed</h3>
-          <p class="how-it-works__step-text">Professional setup or DIY with support</p>
+          <p class="how-it-works__step-text">Our certified pros handle everything</p>
         </div>
       </div>
     </div>
@@ -1156,20 +1432,40 @@
   <div class="trust-badges">
     <div class="trust-badges__container">
       <span class="trust-badges__badge">ENERGY STAR®</span>
-      <span class="trust-badges__badge">10-Year Warranty</span>
-      <span class="trust-badges__badge">Made in USA</span>
-      <span class="trust-badges__badge">BBB A+</span>
+      <span class="trust-badges__badge">5-Year Warranty</span>
+      <span class="trust-badges__badge">AHRI Certified</span>
+      <span class="trust-badges__badge">Pro Installation</span>
     </div>
   </div>
+
+  <!-- AFFORDABILITY SECTION -->
+  <section class="affordability">
+    <div class="affordability__container">
+      <p class="affordability__myth">"Solar is too expensive"</p>
+      <h2 class="affordability__reality">Actually, it's <span class="affordability__highlight">more affordable</span> than you think.</h2>
+      <div class="affordability__price">
+        <div class="affordability__price-amount">$50</div>
+        <div class="affordability__price-period">per month with financing</div>
+      </div>
+      <p class="affordability__subtext">
+        Stop overpaying for electricity. With flexible financing options, you can start saving on energy bills today — not someday.
+      </p>
+      <a href="#quote" class="affordability__cta">See Your Monthly Payment →</a>
+    </div>
+  </section>
 
   <!-- QUOTE FORM SECTION -->
   <section class="quote-section" id="quote">
     <div class="quote-section__glow"></div>
     <div class="quote-section__container">
+      <!-- Urgency Banner Above Form -->
+      <div class="quote-urgency-banner">
+        🔥 20% OFF - Get on the schedule before summer hits!
+      </div>
       <div class="quote-section__header">
         <div class="quote-section__eyebrow">Free Estimate</div>
-        <h2 class="quote-section__title">Get Your Custom Solar Cooling Quote</h2>
-        <p class="quote-section__subtitle">Join 2,500+ homeowners saving with EG4</p>
+        <h2 class="quote-section__title">Get Your Custom Solar HVAC Quote</h2>
+        <p class="quote-section__subtitle">Join 2,500+ homeowners making the switch</p>
       </div>
 
       <!-- Lead Form -->
@@ -1222,7 +1518,7 @@
         <div class="thank-you__icon">✓</div>
         <h3 class="thank-you__title">Quote Request Received!</h3>
         <p class="thank-you__text" id="thankYouText">
-          Thanks! A solar cooling specialist will call you within 24 hours.
+          Thanks! A solar HVAC specialist will call you within 24 hours.
           <br><br>
           Check your email for confirmation.
         </p>
@@ -1230,6 +1526,7 @@
       </div>
 
       <div class="lead-form__footer" id="formFooter">
+        <p class="lead-form__financing">💳 We offer financing • Payments as low as $50/month</p>
         <p class="lead-form__secure">🔒 Your information is secure and never shared</p>
         <p class="lead-form__phone-alt">📞 Prefer to talk? Call <a href="tel:+14805550123">(480) 555-0123</a></p>
       </div>
@@ -1246,12 +1543,12 @@
       <div class="faq__list">
         <div class="faq__item">
           <button class="faq__question">
-            How much can I really save on cooling costs?
+            How much can I really save on energy costs?
             <span class="faq__arrow">▼</span>
           </button>
           <div class="faq__answer">
             <div class="faq__answer-inner">
-              Most customers see 60-80% reduction in cooling costs. Direct DC eliminates inverter losses, and running during peak sun means minimal grid usage. Your exact savings depend on your solar setup and usage patterns.
+              Many customers see significant reductions in their energy bills. Direct DC eliminates inverter losses, and running during peak sun means minimal grid usage. Your exact savings depend on your setup, climate, and usage patterns.
             </div>
           </div>
         </div>
@@ -1262,18 +1559,18 @@
           </button>
           <div class="faq__answer">
             <div class="faq__answer-inner">
-              Yes! The hybrid system automatically switches to grid power when solar is insufficient. You're never without cooling - the transition is seamless and instant.
+              Yes! The hybrid system automatically switches to grid power when solar is insufficient. You're never without heating or cooling - the transition is seamless and instant.
             </div>
           </div>
         </div>
         <div class="faq__item">
           <button class="faq__question">
-            How hard is installation?
+            How does installation work?
             <span class="faq__arrow">▼</span>
           </button>
           <div class="faq__answer">
             <div class="faq__answer-inner">
-              Many customers self-install with our comprehensive video guides and support. Professional installation is also available if you prefer. Either way, our team supports you every step.
+              Our certified technicians handle everything - from mounting the solar panels to installing the mini-split unit. We take care of the complete setup so you can start saving from day one.
             </div>
           </div>
         </div>
@@ -1284,7 +1581,7 @@
           </button>
           <div class="faq__answer">
             <div class="faq__answer-inner">
-              Our 10-year comprehensive warranty covers the compressor, all parts, and labor. We stand behind our products because we know they're built to last.
+              The 5-year limited warranty covers the compressor and all parts. We stand behind our products because we know they're built to last.
             </div>
           </div>
         </div>
@@ -1295,7 +1592,18 @@
           </button>
           <div class="faq__answer">
             <div class="faq__answer-inner">
-              The EG4 Mini-Split works with any 48V DC array. During your consultation, our team will recommend the right panel setup based on your specific needs and existing equipment.
+              Our team will assess your space and recommend the right solar panel setup for your home during the consultation.
+            </div>
+          </div>
+        </div>
+        <div class="faq__item">
+          <button class="faq__question">
+            Do you offer financing?
+            <span class="faq__arrow">▼</span>
+          </button>
+          <div class="faq__answer">
+            <div class="faq__answer-inner">
+              Yes! We offer flexible financing with payments as low as $50/month. Ask about options during your consultation.
             </div>
           </div>
         </div>
@@ -1307,14 +1615,19 @@
   <section class="final-cta">
     <div class="final-cta__glow"></div>
     <div class="final-cta__container">
-      <div class="final-cta__badge">Limited Time Offer</div>
-      <h2 class="final-cta__title">$500 Off Professional Installation</h2>
-      <p class="final-cta__subtitle">When You Request a Quote This Month</p>
+      <div class="final-cta__badge">🔥 Limited Time Offer 🔥</div>
+      <h2 class="final-cta__title">20% Off Your Complete Solar HVAC System</h2>
+      <p class="final-cta__subtitle">Get on the schedule before summer hits!</p>
       <a href="#quote" class="final-cta__button">Get My Free Quote →</a>
       <p class="final-cta__expires">Offer expires <span id="offerExpiry"></span></p>
-      <p class="final-cta__note">*Or choose DIY and keep the savings</p>
+      <p class="final-cta__financing">💳 We offer financing • Payments as low as $50/month</p>
     </div>
   </section>
+
+  <!-- POWERED BY -->
+  <div class="powered-by">
+    <img src="powered-by-sdr-cropped.png" alt="Powered by Solar Detach & Reset - Respect the Roof" class="powered-by__logo">
+  </div>
 
   <!-- FOOTER -->
   <footer class="footer">
@@ -1348,10 +1661,10 @@
       <div class="footer__contact">
         <span>📍 Phoenix, AZ</span>
         <a href="tel:+14805550123">📞 (480) 555-0123</a>
-        <a href="mailto:sales@eg4electronics.com">✉️ sales@eg4electronics.com</a>
+        <a href="mailto:info@solardetachreset.com">✉️ info@solardetachreset.com</a>
       </div>
       <div class="footer__bottom">
-        <p>© 2025 EG4 Electronics. All rights reserved.</p>
+        <p>© 2025 Solar Detach & Reset. All rights reserved.</p>
         <div class="footer__legal">
           <a href="#">Privacy Policy</a>
           <a href="#">Terms of Service</a>
@@ -1433,12 +1746,76 @@
       drawFrame(frameIndex);
     }
 
-    // Scroll handler with RAF
+    // =========================================
+    // SOLAR PANEL SCROLL-CONTROLLED FRAMES
+    // =========================================
+    const SOLAR_FRAME_COUNT = 160;
+    const solarFrames = [];
+    let solarCurrentFrame = 0;
+
+    const solarCanvas = document.getElementById('solarCanvas');
+    const solarCtx = solarCanvas.getContext('2d');
+    const solarSection = document.getElementById('solarSection');
+
+    // Preload solar frames
+    function preloadSolarFrames() {
+      for (let i = 1; i <= SOLAR_FRAME_COUNT; i++) {
+        const img = new Image();
+        const num = String(i).padStart(3, '0');
+        img.src = `solar-frames/s${num}.jpg`;
+
+        img.onload = () => {
+          // Draw first frame as soon as it loads
+          if (i === 1 && img.complete) {
+            solarCanvas.width = img.width;
+            solarCanvas.height = img.height;
+            solarCtx.drawImage(img, 0, 0);
+            solarCurrentFrame = 0;
+          }
+        };
+
+        solarFrames.push(img);
+      }
+    }
+
+    // Draw specific solar frame
+    function drawSolarFrame(index) {
+      if (index === solarCurrentFrame) return;
+      solarCurrentFrame = index;
+
+      const img = solarFrames[index];
+      if (img && img.complete) {
+        solarCtx.clearRect(0, 0, solarCanvas.width, solarCanvas.height);
+        solarCtx.drawImage(img, 0, 0);
+      }
+    }
+
+    // Calculate solar frame based on scroll
+    function updateSolarFrame() {
+      const rect = solarSection.getBoundingClientRect();
+      const scrollHeight = solarSection.offsetHeight - window.innerHeight;
+      const scrolled = -rect.top;
+      const progress = Math.min(Math.max(scrolled / scrollHeight, 0), 1);
+
+      // Reversed: start at frame 159, end at frame 0
+      const frameIndex = Math.max(
+        SOLAR_FRAME_COUNT - 1 - Math.floor(progress * SOLAR_FRAME_COUNT),
+        0
+      );
+
+      drawSolarFrame(frameIndex);
+    }
+
+    // Start loading solar frames
+    preloadSolarFrames();
+
+    // Scroll handler with RAF (handles both hero frames and solar frames)
     let ticking = false;
     window.addEventListener('scroll', () => {
       if (!ticking) {
         requestAnimationFrame(() => {
           updateFrame();
+          updateSolarFrame();
           ticking = false;
         });
         ticking = true;
@@ -1450,6 +1827,7 @@
       if (!ticking) {
         requestAnimationFrame(() => {
           updateFrame();
+          updateSolarFrame();
           ticking = false;
         });
         ticking = true;
@@ -1479,6 +1857,35 @@
     }
 
     window.addEventListener('scroll', updateStickyHeader, { passive: true });
+
+    // =========================================
+    // SCROLL NUDGE - appears if user doesn't scroll
+    // =========================================
+    const scrollNudge = document.getElementById('scrollNudge');
+    let hasScrolled = false;
+    let nudgeTimeout;
+
+    function hideScrollNudge() {
+      hasScrolled = true;
+      scrollNudge.classList.remove('show');
+      if (nudgeTimeout) clearTimeout(nudgeTimeout);
+    }
+
+    function showScrollNudge() {
+      if (!hasScrolled && window.scrollY < 50) {
+        scrollNudge.classList.add('show');
+      }
+    }
+
+    // Show nudge after 4 seconds if user hasn't scrolled
+    nudgeTimeout = setTimeout(showScrollNudge, 4000);
+
+    // Hide nudge on any scroll
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        hideScrollNudge();
+      }
+    }, { passive: true });
 
     // =========================================
     // SMOOTH SCROLL FOR ANCHORS
@@ -1519,7 +1926,7 @@
       });
     }, observerOptions);
 
-    document.querySelectorAll('.stats__number').forEach(el => {
+    document.querySelectorAll('.stats__number[data-target]').forEach(el => {
       numberObserver.observe(el);
     });
 
@@ -1660,7 +2067,7 @@
         phone: '+1' + formData.get('phone').replace(/\D/g, ''),
         zipCode: formData.get('zipCode'),
         projectType: formData.get('projectType'),
-        source: 'EG4 Landing Page',
+        source: 'Solar Mini-Split Landing Page',
         submittedAt: new Date().toISOString()
       };
 
@@ -1675,7 +2082,7 @@
 
         if (response.ok) {
           // Show thank you
-          thankYouText.innerHTML = `Thanks <strong>${firstName}</strong>! A solar cooling specialist will call you within 24 hours.<br><br>Check your email for confirmation.`;
+          thankYouText.innerHTML = `Thanks <strong>${firstName}</strong>! A solar HVAC specialist will call you within 24 hours.<br><br>Check your email for confirmation.`;
           leadForm.style.display = 'none';
           thankYou.classList.add('show');
         } else {
